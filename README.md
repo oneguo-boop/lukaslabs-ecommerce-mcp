@@ -2,6 +2,9 @@
 
 A zero-dependency Model Context Protocol (MCP) server exposing **4 deterministic, zero-hallucination Pay-Per-Event Apify Actors** built specifically for e-commerce operators, marketplace compliance teams, and AI merchandising/ops agents.
 
+- **Free Zero-Signup Interactive Playground (100% Browser RAM, Zero Uploads)**: [oneguo-boop.github.io/lukaslabs-ecommerce-mcp](https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/) · [lukaslabs.top/playground](https://lukaslabs.top/playground)
+- **Standalone App Security & Supabase RLS MCP**: [oneguo-boop/lukaslabs-vibe-security-mcp](https://github.com/oneguo-boop/lukaslabs-vibe-security-mcp)
+
 Connect via **Hosted Remote Streamable HTTP (no local install)** or run locally over **stdio** with Node.js 20+ via `npx`.
 
 ## Available Tools (4 E-Commerce Guardrails)

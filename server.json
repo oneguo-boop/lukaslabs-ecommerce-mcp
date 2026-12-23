@@ -1,13 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "top.lukaslabs/ecommerce-guardrails-mcp",
-  "description": "Four deterministic Pay-Per-Event MCP tools for e-commerce operators: Amazon/Shopify/Walmart listing compliance (EPA FIFRA/FDA/FTC/Prop 65/CPSIA/EU GPSR), AI shopping GEO readiness, 3-way PO/invoice/BOL landed-cost auditing, and fake return photo forensics.",
+  "title": "Lukas Labs E-Commerce Risk & Guardrails MCP",
+  "description": "4 deterministic Apify MCP tools: listing compliance, AI shopping GEO, 3-way PO audit, photo forensics.",
   "version": "1.1.0",
   "repository": {
     "url": "https://github.com/oneguo-boop/lukaslabs-ecommerce-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://lukaslabs.top/actors",
+  "websiteUrl": "https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/",
   "remotes": [
     {
       "type": "streamable-http",

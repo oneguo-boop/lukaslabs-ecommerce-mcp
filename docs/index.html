@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free E-Commerce &amp; AI-Agent Risk Guardrails Playground — Lukas Labs</title>
+<meta name="description" content="Zero-signup, 100% client-side interactive playground for Lukas Labs' 5 Apify MCP Guardrails: Amazon/Shopify listing compliance &amp; 250-byte byte counter, return damage photo C2PA/EXIF/DQT forensics, AI shopping GEO robots.txt matrix, 3-way PO/invoice/BOL audit, and Supabase RLS security scanner.">
+<link rel="canonical" href="https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Live Guardrails Playground — Listing Compliance, Return Forensics, GEO, 3-Way Audit &amp; RLS">
+<meta property="og:description" content="Test all 5 Lukas Labs deterministic guardrails instantly in your browser with zero uploads and zero tokens, then wire bulk automation into Claude, Cursor, or n8n via MCP.">
+<meta property="og:url" content="https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/">
+<meta property="og:image" content="https://lukaslabs.top/images/actors/ecommerce-listing-compliance-auditor.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://lukaslabs.top/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://lukaslabs.top/favicon.ico" sizes="any">
+<link rel="stylesheet" href="./style.css">
+<style>
+.pg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 20px}
+.pg-tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink-text);padding:10px 16px;border-radius:10px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.pg-tab:hover{border-color:var(--ink);background:var(--paper-2)}
+.pg-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pg-panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 26px rgba(17,25,23,.05)}
+.pg-panel.active{display:block}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media (max-width:860px){.pg-grid{grid-template-columns:1fr}}
+.pg-label{display:block;font-size:13.5px;font-weight:700;color:var(--ink-text);margin:12px 0 6px}
+.pg-label:first-child{margin-top:0}
+.pg-input,.pg-textarea{width:100%;font-family:inherit;font-size:14.5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);color:var(--text);line-height:1.5}
+.pg-textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.pg-input:focus,.pg-textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.pg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pg-out{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:220px}
+.pg-badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pg-badge.crit{background:#FDECEC;color:#9B1C1C;border:1px solid #F8B4B4}
+.pg-badge.warn{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.pg-badge.ok{background:#E6F4EE;color:#143D33;border:1px solid #A7D7C5}
+.pg-finding{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+.pg-finding.BLOCKER,.pg-finding.CRITICAL{border-left-color:#B91C1C}
+.pg-finding.HIGH{border-left-color:#D97706}
+.pg-finding.LOW{border-left-color:#143D33}
+.pg-finding strong{color:var(--ink-text)}
+.pg-finding small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}
+.pg-code{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.pg-drop{border:2px dashed #C7BFB0;border-radius:12px;padding:24px 16px;text-align:center;background:var(--paper);cursor:pointer;transition:border-color .15s,background .15s}
+.pg-drop:hover,.pg-drop.drag{border-color:var(--ink);background:#F0ECE2}
+.pg-meter{height:8px;border-radius:999px;background:#E5E0D5;overflow:hidden;margin-top:6px}
+.pg-meter > div{height:100%;background:var(--ink);transition:width .15s}
+.pg-meter > div.over{background:#B91C1C}
+.pg-cta-strip{margin-top:18px;padding:14px 16px;border-radius:10px;background:#EAF2EE;border:1px solid #C6DCD2;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.pg-mini-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.pg-mini-table th,.pg-mini-table td{padding:8px 10px;border-bottom:1px solid var(--paper-2);text-align:left}
+.pg-mini-table th{background:var(--paper-2);color:var(--ink-text);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="logo" href="https://lukaslabs.top/index.html">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" stroke="#8A6518" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" stroke="#143D33" stroke-width="2.4"/><path d="M16 10.5v3M16 18.5v3M10.5 16h3M18.5 16h3" stroke="#143D33" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Lukas Labs</span>
+    </a>
+    <nav class="nav-center" aria-label="Primary navigation">
+      <a href="https://lukaslabs.top/veilpress/">VeilPress</a>
+      <a href="https://lukaslabs.top/rowslate.html">RowSlate</a>
+      <a href="https://lukaslabs.top/threadattic.html">ThreadAttic</a>
+      <a href="https://lukaslabs.top/sitefence.html">Sitefence</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="https://lukaslabs.top/actors">MCP &amp; Actors</a>
+      <a href="https://lukaslabs.top/playground" aria-current="page">Playground</a>
+      <a href="https://lukaslabs.top/tools/">Tools</a>
+      <a href="https://lukaslabs.top/pricing.html">Pricing</a>
+    </nav>
+    <a class="nav-cta" href="https://apify.com/lukaslabs" rel="noopener">Apify Store &rarr;</a>
+  </div>
+</header>
+
+<div class="hero" style="padding:40px 0 44px">
+  <div class="wrap">
+    <p class="eyebrow">100% Client-Side &middot; Zero Signup &middot; Zero Uploads &middot; Zero API Token Required</p>
+    <h1>Live Guardrails Playground — test all 5 deterministic audits in 3 seconds.</h1>
+    <p class="lede">Every interactive check below runs strictly in your browser's local RAM with zero network calls. Try catching a real EPA/FDA listing trap, a synthetic C2PA fake return photo, a blocked ChatGPT Shopping <code>robots.txt</code>, a 3-way invoice overcharge, or an exposed Supabase RLS policy — then wire full-catalog automation into Claude, Cursor, or n8n for pennies per run via MCP.</p>
+    <div class="cta-row">
+      <a class="btn btn-brass" href="#playground-app">Try Interactive Checks Below &darr;</a>
+      <a class="btn btn-ghost" href="https://lukaslabs.top/actors#mcp-setup">10-Second MCP Setup</a>
+      <a class="btn btn-ghost" href="https://github.com/oneguo-boop/lukaslabs-ecommerce-mcp" rel="noopener">MIT GitHub Bridge</a>
+    </div>
+  </div>
+</div>
+
+<section id="playground-app" style="padding-top:36px">
+  <div class="wrap">
+    <div class="pg-tabs" role="tablist" aria-label="Guardrail tools">
+      <button class="pg-tab active" data-tab="listing" role="tab" aria-selected="true">1. ListingGuard AI (Compliance &amp; 250B)</button>
+      <button class="pg-tab" data-tab="claim" role="tab" aria-selected="false">2. ClaimShield AI (Photo Forensics)</button>
+      <button class="pg-tab" data-tab="geo" role="tab" aria-selected="false">3. AI Shopping GEO (robots.txt)</button>
+      <button class="pg-tab" data-tab="landed" role="tab" aria-selected="false">4. LandedGuard (3-Way Invoice)</button>
+      <button class="pg-tab" data-tab="rls" role="tab" aria-selected="false">5. Vibe-Security (Supabase RLS)</button>
+    </div>
+
+    <!-- TAB 1: ListingGuard -->
+    <div class="pg-panel active" id="panel-listing">
+      <div class="pg-grid">
+        <div>
+          <label class="pg-label" for="lg-title">Product Title (Amazon / Shopify / Walmart)</label>
+          <input class="pg-input" id="lg-title" value="#1 Rated Antibacterial Bamboo Cutting Board — 100% Made in USA, Mold-Resistant Kitchen Prep Board">
+          <label class="pg-label" for="lg-bullets">Bullet Points / Description</label>
+          <textarea class="pg-textarea" id="lg-bullets" rows="5">• Kills 99.9% of germs naturally with zero chemicals and prevents inflammation when cooking organic meals.
+• 100% biodegradable eco-friendly board with free shipping and 100% satisfaction guaranteed.
+• Includes bonus CR2032 button cell digital kitchen timer.</textarea>
+          <label class="pg-label" for="lg-backend">Amazon Backend Search Terms (<span id="lg-byte-count">0</span> / 249 UTF-8 bytes)</label>
+          <textarea class="pg-textarea mono" id="lg-backend" rows="3">bamboo cutting board, antibacterial chopping block, best cheap kitchen board, prime gift, wood cutting board, chopping board, bamboo cutting board, chef prep tray, durable organic carving board, extra large butcher block, eco friendly bamboo tray, kitchen accessories, amazon choice</textarea>
+          <div class="pg-meter"><div id="lg-byte-bar" style="width:0%"></div></div>
+          <div class="pg-actions">
+            <button class="btn btn-brass btn-sm" id="lg-run">Run Compliance Audit</button>
+            <button class="btn btn-outline btn-sm" id="lg-demo-bad">Load Suspension Trap Demo</button>
+            <button class="btn btn-outline btn-sm" id="lg-demo-good">Load Compliant Demo</button>
+          </div>
+        </div>
+        <div class="pg-out" id="lg-out"></div>
+      </div>
+      <div class="pg-cta-strip">
+        <span>Need full 6-pack compliance (EU GPSR, TikTok Shop, live Shopify URL crawling &amp; batch catalog JSON)?</span>
+        <a class="btn btn-brass btn-sm" href="https://apify.com/lukaslabs/ecommerce-listing-compliance-auditor" rel="noopener">Run ListingGuard AI on Apify ($0.02/listing) &rarr;</a>
+      </div>
+    </div>
+
+    <!-- TAB 2: ClaimShield -->
+    <div class="pg-panel" id="panel-claim">
+      <div class="pg-grid">
+        <div>
+          <label class="pg-label">Drop any Return Damage Photo (JPEG / PNG / WebP — 100% Local RAM)</label>
+          <div class="pg-drop" id="cs-drop" tabindex="0">
+            <strong>Drop image here or click to select</strong>
+            <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">Never uploaded. Inspects raw binary JPEG APP1/APP11 C2PA/DQT, PNG caBX/tEXt &amp; SHA-256 directly in your browser.</p>
+            <input type="file" id="cs-file" accept="image/jpeg,image/png,image/webp" style="display:none">
+          </div>
+          <label class="pg-label" for="cs-delivered">Carrier Delivery Timestamp (UTC ISO-8601, optional for pre-delivery check)</label>
+          <input class="pg-input mono" id="cs-delivered" value="2026-12-21T16:30:00Z">
+          <div class="pg-actions">
+            <button class="btn btn-brass btn-sm" id="cs-demo-fake">Test Synthetic AI-Tampered JPEG</button>
+            <button class="btn btn-outline btn-sm" id="cs-demo-clean">Test Clean iPhone JPEG</button>
+          </div>
+        </div>
+        <div class="pg-out" id="cs-out"></div>
+      </div>
+      <div class="pg-cta-strip">
+        <span>Want automated cross-order perceptual duplicate hashing &amp; HTML Chargeback Packets in WooCommerce or Gorgias/n8n?</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-brass btn-sm" href="https://apify.com/lukaslabs/claimshield-return-photo-forensics" rel="noopener">Apify Actor ($0.02/photo) &rarr;</a>
+          <a class="btn btn-outline btn-sm" href="https://lukaslabs.top/claimshield">WooCommerce Plugin (Free)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: AI Shopping GEO -->
+    <div class="pg-panel" id="panel-geo">
+      <div class="pg-grid">
+        <div>
+          <label class="pg-label" for="geo-path">Sample Product Path</label>
+          <input class="pg-input mono" id="geo-path" value="/products/handcrafted-ceramic-mug">
+          <label class="pg-label" for="geo-robots">Paste Storefront <code>robots.txt</code></label>
+          <textarea class="pg-textarea mono" id="geo-robots" rows="11">User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Allow: /products/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /products/
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /</textarea>
+          <div class="pg-actions">
+            <button class="btn btn-brass btn-sm" id="geo-run">Audit 7 AI Crawlers</button>
+            <button class="btn btn-outline btn-sm" id="geo-demo-fixed">Load AI-Ready robots.txt</button>
+          </div>
+        </div>
+        <div class="pg-out" id="geo-out"></div>
+      </div>
+      <div class="pg-cta-strip">
+        <span>Full live audit also checks <code>/.well-known/ucp</code>, <code>/agents.md</code>, <code>/llms.txt</code> &amp; HTML-vs-JSON-LD price/stock hallucinations:</span>
+        <a class="btn btn-brass btn-sm" href="https://apify.com/lukaslabs/ai-shopping-geo-probe" rel="noopener">Run Full Store GEO Audit ($0.02/store) &rarr;</a>
+      </div>
+    </div>
+
+    <!-- TAB 4: LandedGuard -->
+    <div class="pg-panel" id="panel-landed">
+      <div class="pg-grid">
+        <div>
+          <label class="pg-label" for="lg3-json">3-Way PO / Supplier Invoice / BOL Payload (JSON)</label>
+          <textarea class="pg-textarea mono" id="lg3-json" rows="13">{
+  "po": [
+    { "sku": "MUG-BLK-12", "qty": 20, "packSize": 12, "unitPriceUsd": 18.00 },
+    { "sku": "LID-SIL-12", "qty": 240, "packSize": 1, "unitPriceUsd": 0.45 }
+  ],
+  "invoice": [
+    { "sku": "MUG-BLK-12", "qty": 240, "packSize": 1, "unitPriceUsd": 1.65, "lineTotalUsd": 410.00 },
+    { "sku": "LID-SIL-12", "qty": 240, "packSize": 1, "unitPriceUsd": 0.45, "lineTotalUsd": 108.00 }
+  ],
+  "bol": { "invoicedCartons": 40, "receivedCartons": 36 },
+  "freightUsd": 420.00,
+  "dutyUsd": 180.00,
+  "alreadySoldRatio": 0.40
+}</textarea>
+          <div class="pg-actions">
+            <button class="btn btn-brass btn-sm" id="lg3-run">Run 3-Way Audit &amp; True-Up</button>
+          </div>
+        </div>
+        <div class="pg-out" id="lg3-out"></div>
+      </div>
+      <div class="pg-cta-strip">
+        <span>Parse raw PDF/CSV supplier invoices &amp; BOLs with zero-hallucination evidence citations + dispute email drafts:</span>
+        <a class="btn btn-brass btn-sm" href="https://apify.com/lukaslabs/landedguard-3way-invoice-auditor" rel="noopener">Run LandedGuard on Apify ($0.05/match) &rarr;</a>
+      </div>
+    </div>
+
+    <!-- TAB 5: Vibe-Security RLS -->
+    <div class="pg-panel" id="panel-rls">
+      <div class="pg-grid">
+        <div>
+          <label class="pg-label" for="rls-code">Paste Frontend JS/TS Snippet or Supabase SQL Migration</label>
+          <textarea class="pg-textarea mono" id="rls-code" rows="12">-- Supabase migration generated in Lovable / Cursor
+CREATE TABLE public.customer_invoices (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  customer_email text NOT NULL,
+  total_cents int NOT NULL
+);
+
+CREATE TABLE public.profiles (
+  id uuid PRIMARY KEY,
+  plan text DEFAULT 'free'
+);
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Enable read access for all users"
+  ON public.profiles FOR SELECT USING (true);
+
+// Client bundle snippet (DEMO synthetic key only)
+const supabase = createClient(
+  "https://demo-proj.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIiwiaXNzIjoic3VwYWJhc2UifQ.demo_signature_only"
+);</textarea>
+          <div class="pg-actions">
+            <button class="btn btn-brass btn-sm" id="rls-run">Scan Secrets &amp; RLS Policies</button>
+          </div>
+        </div>
+        <div class="pg-out" id="rls-out"></div>
+      </div>
+      <div class="pg-cta-strip">
+        <span>Need live URL JS bundle crawling + zero-PII PostgREST RLS exposure probes + AI slopsquatting dependency checks?</span>
+        <a class="btn btn-brass btn-sm" href="https://apify.com/lukaslabs/vibe-security-rls-auditor" rel="noopener">Run Vibe-Security Auditor ($0.02/audit) &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--brass)">Ready for Production Automation?</p>
+    <h2>Wire the full engines into Claude, Cursor, Windsurf, or n8n via MCP</h2>
+    <p class="section-lede">Bring your own free Apify API token ($5/month free platform credits included) — pay pennies per verified event with zero monthly subscription.</p>
+    <div class="pg-grid">
+      <div class="card">
+        <h3>4 E-Commerce Risk Guardrails (MCP)</h3>
+        <p style="font-size:14.5px;margin-bottom:8px">ListingGuard + AI Shopping GEO + LandedGuard + ClaimShield AI</p>
+        <div class="pg-code">npx -y github:oneguo-boop/lukaslabs-ecommerce-mcp</div>
+        <div class="pg-actions">
+          <a class="btn btn-brass btn-sm" href="https://lukaslabs.top/actors#mcp-setup">Copy JSON Config &rarr;</a>
+          <a class="btn btn-outline btn-sm" href="https://github.com/oneguo-boop/lukaslabs-ecommerce-mcp" rel="noopener">GitHub (MIT)</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Vibe-Code App Security &amp; Supabase RLS (MCP)</h3>
+        <p style="font-size:14.5px;margin-bottom:8px">Read-only JS secret scan + PostgREST RLS exposure + AI slopsquatting</p>
+        <div class="pg-code">npx -y github:oneguo-boop/lukaslabs-vibe-security-mcp</div>
+        <div class="pg-actions">
+          <a class="btn btn-brass btn-sm" href="https://apify.com/lukaslabs/vibe-security-rls-auditor" rel="noopener">Open on Apify &rarr;</a>
+          <a class="btn btn-outline btn-sm" href="https://github.com/oneguo-boop/lukaslabs-vibe-security-mcp" rel="noopener">GitHub (MIT)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Lukas Labs</h4>
+        <p class="brand-line">Independent software studio building local-first privacy tools and deterministic AI-agent guardrails.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="https://lukaslabs.top/veilpress/">VeilPress</a>
+        <a href="https://lukaslabs.top/rowslate.html">RowSlate</a>
+        <a href="https://lukaslabs.top/threadattic.html">ThreadAttic</a>
+        <a href="https://lukaslabs.top/sitefence.html">Sitefence</a>
+        <a href="https://lukaslabs.top/actors">MCP &amp; Actors</a>
+        <a href="https://lukaslabs.top/playground">Live Playground</a>
+        <a href="https://lukaslabs.top/claimshield">ClaimShield (Woo)</a>
+        <a href="https://lukaslabs.top/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="https://lukaslabs.top/terms.html">Terms of Service</a>
+        <a href="https://lukaslabs.top/privacy.html">Privacy Policy</a>
+        <a href="https://lukaslabs.top/refund.html">Refund Policy</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="https://lukaslabs.top/press.html">Press &amp; Media Kit</a>
+        <a href="https://lukaslabs.top/contact.html">Contact</a>
+        <a href="mailto:support@lukaslabs.top">support@lukaslabs.top</a>
+      </div>
+    </div>
+    <p class="fine">&copy; 2026 Lukas Labs. Interactive checks run 100% locally in your browser with zero uploads. Automated compliance &amp; forensic tools provide deterministic pre-flight screening and do not constitute legal advice.</p>
+  </div>
+</footer>
+
+<script type="module">
+import {
+  auditListing,
+  utf8ByteLength,
+  analyzeReturnPhotoBinary,
+  buildSyntheticTamperedJpeg,
+  buildSyntheticCleanPhoneJpeg,
+  auditRobotsTxt,
+  audit3WayReconciliation,
+  auditVibeSecuritySnippet,
+} from "./guardrails-playground-engine.js";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Tab switcher
+document.querySelectorAll(".pg-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pg-tab").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+    document.querySelectorAll(".pg-panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// 1. ListingGuard
+const lgTitle = document.getElementById("lg-title");
+const lgBullets = document.getElementById("lg-bullets");
+const lgBackend = document.getElementById("lg-backend");
+const lgByteCount = document.getElementById("lg-byte-count");
+const lgByteBar = document.getElementById("lg-byte-bar");
+const lgOut = document.getElementById("lg-out");
+
+function updateBytes() {
+  const b = utf8ByteLength(lgBackend.value.trim());
+  lgByteCount.textContent = b;
+  const pct = Math.min(100, Math.round((b / 249) * 100));
+  lgByteBar.style.width = pct + "%";
+  lgByteBar.classList.toggle("over", b >= 250);
+}
+function runListing() {
+  updateBytes();
+  const res = auditListing({ title: lgTitle.value, bullets: lgBullets.value, backendKeywords: lgBackend.value });
+  const badgeCls = res.verdict === "DO_NOT_PUBLISH" ? "crit" : res.verdict === "PASS" ? "ok" : "warn";
+  lgOut.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="pg-badge ${badgeCls}">${esc(res.verdict)} &middot; Risk ${res.riskScore}/100</span>
+      <span style="font-size:13px;color:var(--muted)">${res.findings.length} finding(s) &middot; Backend ${res.backendStats.rawBytes}B &rarr; ${res.backendStats.safeBytes}B</span>
+    </div>
+    ${res.findings.length ? res.findings.map((f) => `
+      <div class="pg-finding ${esc(f.severity)}">
+        <strong>[${esc(f.severity)}] ${esc(f.pack)}</strong> (${esc(f.field)}): <code>${esc(f.matched)}</code>
+        <small>${esc(f.reason)}<br><strong>Safe alternative:</strong> ${esc(f.safeAlternative)}</small>
+      </div>
+    `).join("") : '<p style="margin-top:14px;color:var(--ink)"><strong>Clean!</strong> Zero EPA/FDA/FTC/Amazon style violations or 250-byte overflows detected.</p>'}
+    <p class="pg-label" style="margin-top:16px">Deterministic Safe Rewrite Preview</p>
+    <div class="pg-code">${esc("Title: " + res.safeRewrite.title + "\n\nBackend (" + res.backendStats.safeBytes + " bytes): " + res.safeRewrite.backendKeywords)}</div>
+  `;
+}
+lgBackend.addEventListener("input", updateBytes);
+document.getElementById("lg-run").addEventListener("click", runListing);
+document.getElementById("lg-demo-bad").addEventListener("click", () => {
+  lgTitle.value = "#1 Rated Antibacterial Bamboo Cutting Board — 100% Made in USA, Mold-Resistant Kitchen Prep Board";
+  lgBullets.value = "• Kills 99.9% of germs naturally with zero chemicals and prevents inflammation when cooking organic meals.\n• 100% biodegradable eco-friendly board with free shipping and 100% satisfaction guaranteed.\n• Includes bonus CR2032 button cell digital kitchen timer.";
+  lgBackend.value = "bamboo cutting board, antibacterial chopping block, best cheap kitchen board, prime gift, wood cutting board, chopping board, bamboo cutting board, chef prep tray, durable organic carving board, extra large butcher block, eco friendly bamboo tray, kitchen accessories, amazon choice";
+  runListing();
+});
+document.getElementById("lg-demo-good").addEventListener("click", () => {
+  lgTitle.value = "Organic Moso Bamboo Cutting Board with Juice Groove — Easy-to-Clean Kitchen Prep Board (16x12 in)";
+  lgBullets.value = "• Crafted from sustainably harvested Moso bamboo with deep drip grooves for neat meal preparation.\n• Designed in the USA with globally sourced bamboo; hand-wash and dry upright for everyday durability.";
+  lgBackend.value = "wooden chopping block butcher prep tray kitchen counter carving surface knife friendly gift";
+  runListing();
+});
+
+// 2. ClaimShield
+const csDrop = document.getElementById("cs-drop");
+const csFile = document.getElementById("cs-file");
+const csDel = document.getElementById("cs-delivered");
+const csOut = document.getElementById("cs-out");
+
+async function renderClaim(bytes, label) {
+  const res = await analyzeReturnPhotoBinary(bytes, { deliveredAt: csDel.value.trim() });
+  const badgeCls = res.verdict === "LIKELY_AI_TAMPERED" ? "crit" : res.verdict === "LIKELY_AUTHENTIC" ? "ok" : "warn";
+  csOut.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="pg-badge ${badgeCls}">${esc(res.verdict)} &middot; Score ${res.fraudRiskScore}/100</span>
+      <span style="font-size:13px;color:var(--muted)">${esc(label)} &middot; ${esc(res.format)} &middot; ${esc(res.dimensions)} &middot; ${res.sizeBytes} B</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-all"><strong>SHA-256:</strong> <code>${esc(res.sha256)}</code>${res.exifDateTime ? `<br><strong>EXIF DateTimeOriginal:</strong> <code>${esc(res.exifDateTime)}</code>` : ""}</p>
+    ${res.signals.length ? res.signals.map((s) => `
+      <div class="pg-finding ${esc(s.severity)}">
+        <strong>[${esc(s.severity)}] ${esc(s.code)}</strong>
+        <small>${esc(s.detail)}</small>
+      </div>
+    `).join("") : '<p style="margin-top:12px;color:var(--ink)"><strong>No anomaly markers detected.</strong> Camera EXIF and quantization structure look consistent with a real smartphone photo.</p>'}
+    <p class="pg-label" style="margin-top:16px">Polite Non-Accusatory Customer Verification Reply</p>
+    <div class="pg-code">${esc(res.politeReply)}</div>
+  `;
+}
+csDrop.addEventListener("click", () => csFile.click());
+csDrop.addEventListener("dragover", (e) => { e.preventDefault(); csDrop.classList.add("drag"); });
+csDrop.addEventListener("dragleave", () => csDrop.classList.remove("drag"));
+csDrop.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  csDrop.classList.remove("drag");
+  const f = e.dataTransfer?.files?.[0];
+  if (f) renderClaim(new Uint8Array(await f.arrayBuffer()), f.name);
+});
+csFile.addEventListener("change", async () => {
+  const f = csFile.files?.[0];
+  if (f) renderClaim(new Uint8Array(await f.arrayBuffer()), f.name);
+});
+document.getElementById("cs-demo-fake").addEventListener("click", () => renderClaim(buildSyntheticTamperedJpeg(), "synthetic-ai-tampered.jpg"));
+document.getElementById("cs-demo-clean").addEventListener("click", () => renderClaim(buildSyntheticCleanPhoneJpeg(), "synthetic-iphone-clean.jpg"));
+
+// 3. AI Shopping GEO
+const geoPath = document.getElementById("geo-path");
+const geoRobots = document.getElementById("geo-robots");
+const geoOut = document.getElementById("geo-out");
+function runGeo() {
+  const res = auditRobotsTxt(geoRobots.value, geoPath.value.trim() || "/products/sample");
+  const badgeCls = res.score >= 85 ? "ok" : res.score >= 50 ? "warn" : "crit";
+  geoOut.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="pg-badge ${badgeCls}">AI Crawler Score: ${res.score}/100</span>
+      <span style="font-size:13px;color:var(--muted)">${res.blockedCount}/7 AI bots blocked on <code>${esc(res.testPath)}</code></span>
+    </div>
+    <table class="pg-mini-table">
+      <thead><tr><th>AI Crawler</th><th>Status</th><th>Matched Rule</th></tr></thead>
+      <tbody>${res.matrix.map((m) => `
+        <tr>
+          <td><strong>${esc(m.name)}</strong><br><small style="color:var(--muted)">${esc(m.role)}</small></td>
+          <td><span class="pg-badge ${m.allowed ? "ok" : "crit"}">${m.allowed ? "ALLOWED" : "BLOCKED"}</span></td>
+          <td><code>${esc(m.matchedRule)}</code></td>
+        </tr>
+      `).join("")}</tbody>
+    </table>
+    <p class="pg-label" style="margin-top:14px">Copy-Paste Remediation Patch</p>
+    <div class="pg-code">${esc(res.patch)}</div>
+  `;
+}
+document.getElementById("geo-run").addEventListener("click", runGeo);
+document.getElementById("geo-demo-fixed").addEventListener("click", () => {
+  geoRobots.value = "User-agent: *\nDisallow: /cart\nDisallow: /checkout\nAllow: /products/\nAllow: /collections/\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /";
+  runGeo();
+});
+
+// 4. LandedGuard
+const lg3Json = document.getElementById("lg3-json");
+const lg3Out = document.getElementById("lg3-out");
+function runLanded() {
+  try {
+    const doc = JSON.parse(lg3Json.value);
+    const res = audit3WayReconciliation(doc);
+    const badgeCls = res.verdict === "BLOCK_PAYMENT" ? "crit" : res.verdict === "APPROVE" ? "ok" : "warn";
+    lg3Out.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="pg-badge ${badgeCls}">${esc(res.verdict)} &middot; At Risk: $${res.totalAtRiskUsd.toFixed(2)}</span>
+        <span style="font-size:13px;color:var(--muted)">Invoice Total: $${res.totalInvoiceUsd.toFixed(2)}</span>
+      </div>
+      ${res.issues.map((i) => `
+        <div class="pg-finding CRITICAL">
+          <strong>${esc(i.type)}</strong> (${esc(i.sku)})
+          <small>${esc(i.detail)}</small>
+        </div>
+      `).join("")}
+      <p class="pg-label" style="margin-top:14px">Late Freight &amp; Duty True-Up Split ($${res.landedCost.totalFreightDutyUsd.toFixed(2)} total)</p>
+      <div class="pg-code">${esc(
+        `Per-Unit Landed Overhead: +$${res.landedCost.perUnitOverheadUsd.toFixed(4)}/unit\n` +
+        `Already-Sold COGS Adjustment (Debit COGS): $${res.landedCost.soldCogsTrueUpUsd.toFixed(2)}\n` +
+        `Remaining On-Hand Inventory Asset (Debit Inventory): $${res.landedCost.onHandInventoryAdjUsd.toFixed(2)}`
+      )}</div>
+    `;
+  } catch (e) {
+    lg3Out.innerHTML = `<span class="pg-badge crit">Invalid JSON</span><p style="margin-top:10px">${esc(e.message)}</p>`;
+  }
+}
+document.getElementById("lg3-run").addEventListener("click", runLanded);
+
+// 5. Vibe-Security RLS
+const rlsCode = document.getElementById("rls-code");
+const rlsOut = document.getElementById("rls-out");
+function runRls() {
+  const res = auditVibeSecuritySnippet(rlsCode.value);
+  const badgeCls = res.verdict === "CRITICAL_EXPOSURE" ? "crit" : res.verdict === "CLEAN" ? "ok" : "warn";
+  rlsOut.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="pg-badge ${badgeCls}">${esc(res.verdict)}</span>
+      <span style="font-size:13px;color:var(--muted)">${res.criticals} critical &middot; ${res.highs} high</span>
+    </div>
+    ${res.findings.length ? res.findings.map((f) => `
+      <div class="pg-finding ${esc(f.severity)}">
+        <strong>[${esc(f.severity)}] ${esc(f.ruleId)}</strong>: <code>${esc(f.matched)}</code>
+        <small>${esc(f.detail)}</small>
+        <div class="pg-code">${esc(f.fix)}</div>
+      </div>
+    `).join("") : '<p style="margin-top:14px;color:var(--ink)"><strong>Clean!</strong> No exposed service_role keys, hardcoded secrets, or missing RLS policies detected in this snippet.</p>'}
+  `;
+}
+document.getElementById("rls-run").addEventListener("click", runRls);
+
+// Initial renders for instant zero-click wow
+runListing();
+renderClaim(buildSyntheticTamperedJpeg(), "synthetic-ai-tampered.jpg");
+runGeo();
+runLanded();
+runRls();
+</script>
+</body>
+</html>
