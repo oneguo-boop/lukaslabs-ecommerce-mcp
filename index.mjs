@@ -2,26 +2,27 @@
 /**
  * Lukas Labs E-Commerce Risk & Guardrails MCP Server (Zero-Dependency Node 20+ ESM)
  *
- * Exposes Lukas Labs' 5 deterministic Pay-Per-Event Apify Actors over standard stdio MCP
+ * Exposes Lukas Labs' 4 deterministic Pay-Per-Event e-commerce Apify Actors over standard stdio MCP
  * (JSON-RPC 2.0) while keeping all execution isolated on Apify Cloud via the caller's APIFY_TOKEN.
  *
  * Hosted Remote MCP URL (no local process required):
- * https://mcp.apify.com/?tools=lukaslabs/ecommerce-listing-compliance-auditor,lukaslabs/ai-shopping-geo-probe,lukaslabs/landedguard-3way-invoice-auditor,lukaslabs/claimshield-return-photo-forensics,lukaslabs/vibe-security-rls-auditor
+ * https://mcp.apify.com/?tools=lukaslabs/ecommerce-listing-compliance-auditor%2Clukaslabs/ai-shopping-geo-probe%2Clukaslabs/landedguard-3way-invoice-auditor%2Clukaslabs/claimshield-return-photo-forensics
  */
 
+import fs from "node:fs";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 export const SERVER_INFO = {
   name: "lukaslabs-ecommerce-guardrails-mcp",
-  version: "1.0.0",
+  version: "1.1.0",
 };
 
 export const SUPPORTED_PROTOCOL_VERSION = "2024-11-05";
 const APIFY_API_BASE = "https://api.apify.com/v2";
 const DEFAULT_WAIT_SECS = 90;
 
-/** Strict allowlist of Lukas Labs' 5 audited Apify Store Actors. */
+/** Strict allowlist of Lukas Labs' 4 audited e-commerce Apify Store Actors. */
 export const TOOLS = [
   {
     name: "audit_ecommerce_listing",
@@ -101,25 +102,6 @@ export const TOOLS = [
         productTitle: { type: "string", description: "Product name for polite verification reply." },
         deliveredAt: { type: "string", description: "ISO-8601 carrier delivery timestamp for timeline check." },
         includeEvidencePacket: { type: "boolean", description: "Generate structured Chargeback Evidence Packet (default true)." },
-      },
-    },
-  },
-  {
-    name: "audit_vibe_app_security_rls",
-    actorSlug: "lukaslabs~vibe-security-rls-auditor",
-    description:
-      "Vibe-Code App Security & Supabase RLS Auditor: Read-only security audit for Lovable, Bolt, v0 & Next.js apps. Scans client JS bundles for leaked service_role JWTs/API keys (strictly redacted), runs zero-PII PostgREST RLS exposure probes, CWE static/SQL checks & AI slopsquatting detection.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        targetUrl: { type: "string", description: "Live app URL to audit (read-only)." },
-        checkLiveSupabaseRls: { type: "boolean", description: "Run safe read-only limit=1 anonymous PostgREST RLS checks (zero PII returned)." },
-        maxJsAssets: { type: "integer", description: "Max JS bundle assets to inspect." },
-        codeSnippets: {
-          type: "array",
-          description: "Optional SQL migration or source snippets for static CWE/RLS auditing.",
-          items: { type: "object" },
-        },
       },
     },
   },
@@ -302,6 +284,15 @@ export function startStdioServer(options = {}) {
   });
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(fileURLToPath(import.meta.url)) === fs.realpathSync(process.argv[1]);
+  } catch {
+    return fileURLToPath(import.meta.url) === process.argv[1];
+  }
+}
+
+if (isDirectExecution()) {
   startStdioServer();
 }

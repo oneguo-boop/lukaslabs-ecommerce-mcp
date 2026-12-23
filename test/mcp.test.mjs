@@ -13,9 +13,9 @@ test("initialize returns valid MCP protocol version and server info", async () =
   assert.deepEqual(resp.result.serverInfo, SERVER_INFO);
 });
 
-test("tools/list exposes all 5 Lukas Labs tools with valid JSON schemas", async () => {
+test("tools/list exposes all 4 Lukas Labs e-commerce tools with valid JSON schemas", async () => {
   const resp = await handleJsonRpcMessage({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
-  assert.equal(resp.result.tools.length, 5);
+  assert.equal(resp.result.tools.length, 4);
   assert.deepEqual(
     resp.result.tools.map((t) => t.name),
     TOOLS.map((t) => t.name),

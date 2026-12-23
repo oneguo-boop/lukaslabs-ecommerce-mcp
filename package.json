@@ -1,7 +1,7 @@
 {
   "name": "@lukaslabs/ecommerce-guardrails-mcp",
-  "version": "1.0.0",
-  "description": "Zero-dependency MCP server exposing Lukas Labs' 5 deterministic e-commerce risk, compliance, 3-way invoice, return photo forensics, GEO & RLS security tools powered by Apify Pay-Per-Event.",
+  "version": "1.1.0",
+  "description": "Zero-dependency MCP server exposing Lukas Labs' 4 deterministic e-commerce compliance, AI shopping GEO, 3-way invoice reconciliation, and return photo forensics tools powered by Apify Pay-Per-Event.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -30,8 +30,7 @@
     "compliance",
     "forensics",
     "apify",
-    "geo",
-    "supabase"
+    "geo"
   ],
   "author": "Lukas Labs <support@lukaslabs.top>",
   "homepage": "https://lukaslabs.top/actors",

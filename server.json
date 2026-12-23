@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "top.lukaslabs/ecommerce-guardrails-mcp",
-  "description": "Five deterministic Pay-Per-Event MCP tools for e-commerce compliance (EPA FIFRA/FDA/FTC/Prop65/GPSR), AI shopping GEO, 3-way PO/invoice/BOL auditing, fake return photo forensics, and vibe-code Supabase RLS security.",
-  "version": "1.0.0",
+  "description": "Four deterministic Pay-Per-Event MCP tools for e-commerce operators: Amazon/Shopify/Walmart listing compliance (EPA FIFRA/FDA/FTC/Prop 65/CPSIA/EU GPSR), AI shopping GEO readiness, 3-way PO/invoice/BOL landed-cost auditing, and fake return photo forensics.",
+  "version": "1.1.0",
   "repository": {
     "url": "https://github.com/oneguo-boop/lukaslabs-ecommerce-mcp",
     "source": "github"
@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=lukaslabs/ecommerce-listing-compliance-auditor,lukaslabs/ai-shopping-geo-probe,lukaslabs/landedguard-3way-invoice-auditor,lukaslabs/claimshield-return-photo-forensics,lukaslabs/vibe-security-rls-auditor",
+      "url": "https://mcp.apify.com/?tools=lukaslabs/ecommerce-listing-compliance-auditor%2Clukaslabs/ai-shopping-geo-probe%2Clukaslabs/landedguard-3way-invoice-auditor%2Clukaslabs/claimshield-return-photo-forensics",
       "headers": [
         {
           "name": "Authorization",
