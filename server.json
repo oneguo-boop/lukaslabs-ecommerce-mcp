@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "top.lukaslabs/ecommerce-guardrails-mcp",
+  "name": "io.github.oneguo-boop/lukaslabs-ecommerce-mcp",
   "title": "Lukas Labs E-Commerce Risk & Guardrails MCP",
-  "description": "4 deterministic Apify MCP tools: listing compliance, AI shopping GEO, 3-way PO audit, photo forensics.",
+  "description": "4 Apify MCP tools: listing compliance, AI shopping GEO, 3-way PO audit & return photo forensics.",
   "version": "1.1.0",
   "repository": {
     "url": "https://github.com/oneguo-boop/lukaslabs-ecommerce-mcp",
