@@ -1,5 +1,7 @@
 # Lukas Labs E-Commerce Risk & Guardrails MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-oneguo-boop-lukaslabs-ecommerce-mcp-786f6905/badge.svg)](https://www.tensorblock.co/mcp/servers/github-oneguo-boop-lukaslabs-ecommerce-mcp-786f6905)
+
 A zero-dependency Model Context Protocol (MCP) server exposing **4 deterministic, zero-hallucination Pay-Per-Event Apify Actors** built specifically for e-commerce operators, marketplace compliance teams, and AI merchandising/ops agents.
 
 - **Free Zero-Signup Interactive Playground (100% Browser RAM, Zero Uploads)**: [oneguo-boop.github.io/lukaslabs-ecommerce-mcp](https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/) · [lukaslabs.top/playground](https://lukaslabs.top/playground)
