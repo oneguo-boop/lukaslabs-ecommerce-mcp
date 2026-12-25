@@ -1,10 +1,12 @@
 # Lukas Labs E-Commerce Risk & Guardrails MCP Server
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-oneguo-boop-lukaslabs-ecommerce-mcp-786f6905/badge.svg)](https://www.tensorblock.co/mcp/servers/github-oneguo-boop-lukaslabs-ecommerce-mcp-786f6905)
+[![Lukas Labs E-Commerce MCP server on Glama](https://glama.ai/mcp/servers/oneguo-boop/lukaslabs-ecommerce-mcp/badges/score.svg)](https://glama.ai/mcp/servers/oneguo-boop/lukaslabs-ecommerce-mcp)
 
 A zero-dependency Model Context Protocol (MCP) server exposing **4 deterministic, zero-hallucination Pay-Per-Event Apify Actors** built specifically for e-commerce operators, marketplace compliance teams, and AI merchandising/ops agents.
 
-- **Free Zero-Signup Interactive Playground (100% Browser RAM, Zero Uploads)**: [oneguo-boop.github.io/lukaslabs-ecommerce-mcp](https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/) · [lukaslabs.top/playground](https://lukaslabs.top/playground)
+- **Free Zero-Signup Interactive Playground (Main Site, 100% Browser RAM)**: [lukaslabs.top/playground](https://lukaslabs.top/playground) · [GitHub Pages Mirror](https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/)
+- **Glama MCP Listing & Inspector**: [glama.ai/mcp/servers/oneguo-boop/lukaslabs-ecommerce-mcp](https://glama.ai/mcp/servers/oneguo-boop/lukaslabs-ecommerce-mcp) (browse all 4 tools, check quality score, and test online via [MCP Inspector](https://glama.ai/mcp/inspector))
 - **Standalone App Security & Supabase RLS MCP**: [oneguo-boop/lukaslabs-vibe-security-mcp](https://github.com/oneguo-boop/lukaslabs-vibe-security-mcp)
 
 Connect via **Hosted Remote Streamable HTTP (no local install)** or run locally over **stdio** with Node.js 20+ via `npx`.
