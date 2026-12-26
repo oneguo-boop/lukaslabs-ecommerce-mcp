@@ -3,12 +3,12 @@
   "name": "io.github.oneguo-boop/lukaslabs-ecommerce-mcp",
   "title": "Lukas Labs E-Commerce Risk & Guardrails MCP",
   "description": "4 Apify MCP tools: listing compliance, AI shopping GEO, 3-way PO audit & return photo forensics.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "repository": {
     "url": "https://github.com/oneguo-boop/lukaslabs-ecommerce-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://oneguo-boop.github.io/lukaslabs-ecommerce-mcp/",
+  "websiteUrl": "https://lukaslabs.top/playground",
   "remotes": [
     {
       "type": "streamable-http",

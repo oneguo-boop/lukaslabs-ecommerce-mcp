@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 
 export const SERVER_INFO = {
   name: "lukaslabs-ecommerce-guardrails-mcp",
-  version: "1.1.0",
+  version: "1.1.1",
 };
 
 export const SUPPORTED_PROTOCOL_VERSION = "2024-11-05";
